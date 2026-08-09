@@ -6,6 +6,8 @@ Guessy is a premium, interactive web application that reads your mind to guess t
 ![ML Algorithm](https://img.shields.io/badge/Algorithm-Decision_Tree_&_Cosine_Scoring-7a70ff?style=for-the-badge)
 ![Tech Stack](https://img.shields.io/badge/Tech_Stack-Flask_|_JS_|_CSS-00f2fe?style=for-the-badge)
 
+![Guessy Screenshot](./assets/screenshot.png)
+
 ---
 
 ## ✨ Features
@@ -23,6 +25,8 @@ Guessy is a premium, interactive web application that reads your mind to guess t
 
 ```bash
 GuessMInd/
+├── assets/
+│   └── screenshot.png        # App screenshot used in this README
 ├── data/
 │   └── characters_data.json  # Dataset with 68 characters & 30 binary attributes
 ├── static/
