@@ -1,0 +1,458 @@
+/* Base CSS and Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    /* Soft, premium pastel gradient matching screenshot */
+    background: linear-gradient(135deg, #e0f2fe 0%, #fbcfe8 50%, #fef9c3 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Floating Bubbly Background Elements */
+.bg-bubble {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.55;
+    pointer-events: none;
+    animation: float 25s ease-in-out infinite;
+}
+
+.bubble-top-left {
+    width: 350px;
+    height: 350px;
+    background-color: #bae6fd; /* light blue */
+    top: 8%;
+    left: -5%;
+    animation-delay: 0s;
+}
+
+.bubble-mid-right {
+    width: 300px;
+    height: 300px;
+    background-color: #fbcfe8; /* light pink */
+    top: 45%;
+    right: -5%;
+    animation-delay: -5s;
+}
+
+.bubble-bottom-left {
+    width: 400px;
+    height: 400px;
+    background-color: #fef08a; /* light yellow */
+    bottom: -5%;
+    left: 10%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) translateX(0) scale(1);
+    }
+    50% {
+        transform: translateY(-25px) translateX(25px) scale(1.08);
+    }
+}
+
+/* Page Layout Container */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    max-width: 700px;
+    padding: 24px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Header Brand Styles */
+.game-header {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.brand-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: #492854; /* Bubbly dark purple */
+    margin: 0 0 6px 0;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 4px rgba(73, 40, 84, 0.05);
+}
+
+.brand-subtitle {
+    font-family: 'Quicksand', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: #7b6294; /* Soft lavender-gray */
+    margin: 0;
+}
+
+/* Main Card styling matching screenshot */
+.game-card {
+    background: #ffffff;
+    border-radius: 48px; /* Extra round premium look */
+    padding: 56px 40px;
+    width: 100%;
+    box-shadow: 
+        0 24px 60px rgba(244, 63, 94, 0.1), /* soft warm shadow */
+        0 4px 16px rgba(244, 63, 94, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    text-align: center;
+    position: relative;
+    z-index: 15;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Avatar circle styles */
+.avatar-container {
+    position: relative;
+    margin-bottom: 36px;
+    display: inline-block;
+}
+
+.avatar-circle {
+    width: 140px;
+    height: 140px;
+    background: #eedeff; /* Pastel violet-lavender */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 
+        inset 0 4px 10px rgba(0, 0, 0, 0.03),
+        0 10px 30px rgba(244, 63, 94, 0.12);
+    border: 4px solid #ffffff;
+    position: relative;
+}
+
+.avatar-emoji {
+    font-size: 72px;
+    line-height: 1;
+    user-select: none;
+}
+
+.avatar-heart {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 24px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    animation: heartbeat 2.2s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* Game Screens display logic */
+.card-screen {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    animation: slideUpFade 0.45s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+.card-screen.active {
+    display: flex;
+}
+
+@keyframes slideUpFade {
+    from { 
+        opacity: 0; 
+        transform: translateY(16px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* Start Screen specific */
+.intro-text {
+    font-size: 21px;
+    line-height: 1.6;
+    color: #5c4463;
+    font-weight: 500;
+    margin: 0 0 36px 0;
+    padding: 0 16px;
+}
+
+/* Question Screen specific */
+.progress-container {
+    width: 100%;
+    max-width: 440px;
+    height: 12px;
+    background: #f3ebf8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.progress-bar {
+    height: 100%;
+    background: #e2bef2; /* soft purple progress bar */
+    border-radius: 10px;
+    transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 2px 4px rgba(226, 190, 242, 0.4);
+}
+
+.question-counter {
+    font-size: 16px;
+    color: #8c789a;
+    font-weight: 700;
+    margin: 16px 0 20px 0;
+}
+
+.question-text {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #492854;
+    margin: 0 0 44px 0;
+    line-height: 1.25;
+}
+
+/* Button general styling */
+.btn {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    user-select: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Primary Game Button: "Let's play!" */
+.btn-primary {
+    background: #f472b6; /* Bubbly Pink */
+    color: #ffffff;
+    font-size: 22px;
+    padding: 16px 54px;
+    border-radius: 32px;
+    box-shadow: 
+        0 8px 24px rgba(244, 114, 182, 0.45),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+    background: #f25ca3; /* slightly darker pink */
+    transform: translateY(-2px);
+    box-shadow: 
+        0 12px 28px rgba(244, 114, 182, 0.55),
+        inset 0 -4px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:active {
+    transform: translateY(1px);
+    box-shadow: 
+        0 4px 12px rgba(244, 114, 182, 0.3),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Answer Options Button Group */
+.btn-group {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    width: 100%;
+    max-width: 480px;
+}
+
+.btn-answer {
+    flex: 1;
+    font-size: 20px;
+    padding: 14px 22px;
+    border-radius: 28px;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.1);
+}
+
+.btn-answer:hover {
+    transform: translateY(-3px);
+}
+
+.btn-answer:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+}
+
+/* Mint Green: Yes! button */
+.btn-yes {
+    background-color: #8ceec0;
+    color: #0d5437;
+    box-shadow: 
+        0 6px 16px rgba(140, 238, 192, 0.45),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.btn-yes:hover {
+    background-color: #72e4b0;
+    box-shadow: 
+        0 10px 22px rgba(140, 238, 192, 0.6),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Pasted Yellow: Hmm button */
+.btn-maybe {
+    background-color: #fce885;
+    color: #704f03;
+    box-shadow: 
+        0 6px 16px rgba(252, 232, 133, 0.45),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.btn-maybe:hover {
+    background-color: #fbdc5f;
+    box-shadow: 
+        0 10px 22px rgba(252, 232, 133, 0.6),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Soft Pink: Nope button */
+.btn-no {
+    background-color: #f9a3cc;
+    color: #751a44;
+    box-shadow: 
+        0 6px 16px rgba(249, 163, 204, 0.45),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+.btn-no:hover {
+    background-color: #f78ebf;
+    box-shadow: 
+        0 10px 22px rgba(249, 163, 204, 0.6),
+        inset 0 -3px 0 rgba(0, 0, 0, 0.08);
+}
+
+/* Guess/Result Screen details */
+.guess-heading {
+    font-size: 21px;
+    color: #8c789a;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.character-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 46px;
+    font-weight: 700;
+    color: #492854;
+    margin: 0 0 36px 0;
+    letter-spacing: -0.5px;
+    animation: bounceIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes bounceIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.btn-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+}
+
+/* Secondary Button Style */
+.btn-secondary {
+    background: #f1ecf7;
+    color: #7b6294;
+    font-size: 19px;
+    padding: 14px 44px;
+    border-radius: 30px;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:hover {
+    background: #e6ddf0;
+    transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+    transform: translateY(1px);
+}
+
+/* Success / End Screen */
+.end-heading {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 38px;
+    font-weight: 600;
+    color: #492854;
+    margin-bottom: 12px;
+}
+
+.end-text {
+    font-size: 19px;
+    color: #5c4463;
+    font-weight: 500;
+    margin-bottom: 32px;
+}
+
+/* Footer Styling */
+.game-footer {
+    text-align: center;
+    font-size: 14px;
+    color: #7b6294;
+    opacity: 0.8;
+    padding: 12px 0;
+    letter-spacing: 0.2px;
+}
+
+/* Content Box Utilities */
+.content-box {
+    width: 100%;
+}
+
+/* Media Query for smaller screens */
+@media (max-width: 600px) {
+    .brand-title {
+        font-size: 52px;
+    }
+    .game-card {
+        padding: 40px 24px;
+        border-radius: 36px;
+    }
+    .question-text {
+        font-size: 28px;
+    }
+    .btn-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .btn-answer {
+        width: 100%;
+    }
+    .character-name {
+        font-size: 38px;
+    }
+}

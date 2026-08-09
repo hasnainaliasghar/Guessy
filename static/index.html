@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guessy - A magical, machine-learning-powered mind reader that guesses your character in just a few questions!">
+    <title>Guessy - Think of a character. I'll read your mind!</title>
+    <!-- Google Fonts: Fredoka for headings and Quicksand for body text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative background elements (bubbly circles) -->
+    <div class="bg-bubble bubble-top-left" id="bg-bubble-1"></div>
+    <div class="bg-bubble bubble-mid-right" id="bg-bubble-2"></div>
+    <div class="bg-bubble bubble-bottom-left" id="bg-bubble-3"></div>
+
+    <div class="game-container">
+        <!-- Game Header -->
+        <header class="game-header">
+            <h1 id="game-title" class="brand-title">Guessy</h1>
+            <p id="game-subtitle" class="brand-subtitle">Think of a character. I'll read your mind! 🔮</p>
+        </header>
+
+        <!-- Main Card Container -->
+        <main class="game-card" id="game-card">
+            <!-- Screen 1: Start Screen -->
+            <section id="start-screen" class="card-screen active">
+                <div class="avatar-container">
+                    <div class="avatar-circle">
+                        <span class="avatar-emoji" id="start-avatar">🧞</span>
+                    </div>
+                    <div class="avatar-heart" id="start-heart">💖</div>
+                </div>
+                <div class="content-box">
+                    <p class="intro-text">
+                        Pick anyone — real, drawn, magical, squishy. Answer a few tiny questions and I'll guess who's bouncing around in your head.
+                    </p>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-start">Let's play!</button>
+            </section>
+
+            <!-- Screen 2: Question Screen -->
+            <section id="question-screen" class="card-screen">
+                <div class="avatar-container">
+                    <div class="avatar-circle">
+                        <span class="avatar-emoji" id="question-avatar">🔮</span>
+                    </div>
+                    <div class="avatar-heart" id="question-heart">💖</div>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="progress-fill" style="width: 0%;"></div>
+                </div>
+                <p class="question-counter" id="question-counter">Question 1 of 7</p>
+                <h2 class="question-text" id="question-text">Are they human?</h2>
+                <div class="btn-group">
+                    <button type="button" class="btn btn-answer btn-yes" id="btn-yes">Yes! 💚</button>
+                    <button type="button" class="btn btn-answer btn-maybe" id="btn-maybe">Hmm 🧐</button>
+                    <button type="button" class="btn btn-answer btn-no" id="btn-no">Nope 💗</button>
+                </div>
+            </section>
+
+            <!-- Screen 3: Guess/Result Screen -->
+            <section id="guess-screen" class="card-screen">
+                <div class="avatar-container">
+                    <div class="avatar-circle">
+                        <span class="avatar-emoji" id="guess-avatar">🤖</span>
+                    </div>
+                    <div class="avatar-heart" id="guess-heart">💖</div>
+                </div>
+                <div class="content-box">
+                    <h2 class="guess-heading" id="guess-heading">I know! You are thinking of...</h2>
+                    <h3 class="character-name" id="character-name">Spider-Man</h3>
+                </div>
+                <div class="btn-group-vertical">
+                    <button type="button" class="btn btn-primary" id="btn-correct">You got it! 🎉</button>
+                    <button type="button" class="btn btn-secondary" id="btn-incorrect">That's wrong! 🔄</button>
+                </div>
+            </section>
+            
+            <!-- Screen 4: End/Success Screen -->
+            <section id="end-screen" class="card-screen">
+                <div class="avatar-container">
+                    <div class="avatar-circle">
+                        <span class="avatar-emoji" id="end-avatar-emoji">🎉</span>
+                    </div>
+                </div>
+                <div class="content-box">
+                    <h2 class="end-heading" id="end-heading">Awesome!</h2>
+                    <p class="end-text" id="end-text">I knew I could read your mind! Let's play another round.</p>
+                </div>
+                <button type="button" class="btn btn-primary" id="btn-restart">Play Again 🧞</button>
+            </section>
+        </main>
+
+        <!-- Game Footer -->
+        <footer class="game-footer">
+            <p id="footer-text">Made with bubbles and a tiny bit of mind reading.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
